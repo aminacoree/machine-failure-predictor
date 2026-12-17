@@ -12,8 +12,8 @@ streamlit run app.py
 
 ## Files
 
-- `app.py` — Streamlit web app
-- `model.joblib` — trained model
-- `save_model.py` — trains the model and writes `model.joblib`
-- `ai4i2020.csv` — dataset
-- `Team29_Week2_EDA_Preprocessing.*` — EDA and preprocessing notebook (ipynb / html / pdf)
+- `app.py` - Streamlit web app
+- `model.joblib` - trained model
+- `save_model.py` - trains the model and writes `model.joblib`
+- `ai4i2020.csv` - dataset
+- `Team29_Week2_EDA_Preprocessing.*` - EDA and preprocessing notebook (ipynb/html/pdf)
