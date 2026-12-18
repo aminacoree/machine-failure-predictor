@@ -1,0 +1,108 @@
+/* ---------- layout: wider, larger content ---------- */
+@media (min-width: 768px) {
+  html { font-size: 18px; }
+}
+[data-testid="stMainBlockContainer"] {
+  max-width: 1180px;
+  padding-top: 2.5rem;
+  padding-bottom: 6rem;
+}
+[data-testid="stHeader"] { background: transparent; }
+
+/* ---------- animated factory background ---------- */
+/* The scene (ui/factory.svg) is set as the background image of this
+   pseudo-element by app.py. isolation: the scene (z-index -1) is drawn
+   above the app background but below all content. */
+.stApp { isolation: isolate; }
+.stApp::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.6;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+}
+@media (max-width: 767px) {
+  .stApp::before { height: 36vh; opacity: 0.5; }
+  [class*="st-key-card"] { padding: 1rem 1.1rem !important; }
+}
+
+/* ---------- hero ---------- */
+.hero { margin: 0 0 1.2rem; }
+.hero-badge {
+  display: inline-block;
+  padding: .3rem .8rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #ff6a13;
+  background: rgba(255, 106, 19, .12);
+  border: 1px solid rgba(255, 106, 19, .35);
+}
+.hero h1 {
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  margin: .7rem 0 .6rem;
+  padding: 0;
+  background: linear-gradient(90deg, #ff4b4b, #ff8a1f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p { font-size: 1.1rem; opacity: .85; max-width: 52rem; margin: 0; }
+
+/* ---------- cards ---------- */
+[class*="st-key-card"] {
+  background: rgba(127, 127, 127, .10);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-radius: 18px !important;
+  padding: 1.3rem 1.4rem !important;
+}
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 .2rem;
+}
+.card-title span { color: #ff6a13; margin-right: .4rem; }
+
+/* bigger controls */
+[data-testid="stWidgetLabel"] p { font-size: 1rem !important; font-weight: 600; }
+.st-key-predict button {
+  min-height: 3.4rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 14px;
+}
+[data-testid="stMetricValue"] { font-size: 2rem; }
+
+/* ---------- result ---------- */
+.result {
+  border-radius: 18px;
+  padding: 1.4rem 1.6rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: pop .35s ease-out;
+}
+.result.ok   { background: rgba(34, 197, 94, .14); border: 1px solid rgba(34, 197, 94, .45); }
+.result.fail { background: rgba(239, 68, 68, .14); border: 1px solid rgba(239, 68, 68, .5); }
+.result .label { font-size: .85rem; font-weight: 600; text-transform: uppercase;
+                 letter-spacing: .05em; opacity: .75; }
+.result .verdict { font-size: 2rem; font-weight: 800; margin: .2rem 0 .8rem; }
+.result.ok .verdict   { color: #16a34a; }
+.result.fail .verdict { color: #ef4444; }
+.result .bar { height: 12px; border-radius: 999px; background: rgba(127, 127, 127, .25);
+               overflow: hidden; }
+.result .bar div { height: 100%; border-radius: 999px; }
+.result.ok .bar div   { background: #22c55e; }
+.result.fail .bar div { background: #ef4444; }
+.result .prob { margin-top: .5rem; font-size: 1rem; opacity: .85; }
+@keyframes pop { from { transform: scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
