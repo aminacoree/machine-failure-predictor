@@ -35,11 +35,12 @@ def switch_theme(name):
 
 model = load_model()
 
+new_theme = None
 with st.container(horizontal=True, horizontal_alignment="right"):
-    if st.button("☀️ Light"):
-        switch_theme("Light")
-    if st.button("🌙 Dark"):
-        switch_theme("Dark")
+    if st.button("Light"):
+        new_theme = "Light"
+    if st.button("Dark"):
+        new_theme = "Dark"
 
 st.title("Machine Failure Predictor")
 st.write("Enter the working conditions of a milling machine to predict if it "
@@ -84,3 +85,7 @@ if st.button("Predict", type="primary"):
     else:
         st.success(f"Prediction: NO FAILURE "
                    f"(failure probability {probability:.0%})")
+
+# Added last, so the invisible element does not shift the buttons above.
+if new_theme:
+    switch_theme(new_theme)
