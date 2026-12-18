@@ -1,7 +1,10 @@
+import time
+
 import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 
 @st.cache_resource
@@ -9,7 +12,34 @@ def load_model():
     return joblib.load("model.joblib")
 
 
+def switch_theme(name):
+    """Save the theme the same way Streamlit's Settings menu does and reload.
+
+    The script is added to the app page itself (not the component iframe), so
+    it can write the page's localStorage key and reload the page.
+    """
+    components.html(f"""
+        <script>
+        const doc = window.parent.document;
+        const s = doc.createElement("script");
+        s.textContent = `
+            localStorage.setItem(
+                "stActiveTheme-" + window.location.pathname + "-v1",
+                JSON.stringify({{name: "{name}"}}));
+            window.location.reload();`;
+        doc.body.appendChild(s);
+        </script>
+        <!-- {time.time()} -->
+    """, height=0)
+
+
 model = load_model()
+
+with st.container(horizontal=True, horizontal_alignment="right"):
+    if st.button("☀️ Light"):
+        switch_theme("Light")
+    if st.button("🌙 Dark"):
+        switch_theme("Dark")
 
 st.title("Machine Failure Predictor")
 st.write("Enter the working conditions of a milling machine to predict if it "
